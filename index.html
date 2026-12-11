@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7d96b">
+<title>RUANG ARUNIKA — Ruang untuk Bertumbuh</title>
+<style>
+:root{--cream:#fffaf0;--butter:#f7df8b;--yellow:#f2c94c;--gold:#bd8a2e;--brown:#493b2b;--sage:#87977a;--ink:#342d25;--muted:#766b5d;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:inherit}
+.wrap{width:min(1100px,90%);margin:auto}
+.topbar{background:#f5e7bd;border-bottom:1px solid #e8d9ae;font:600 13px Arial,sans-serif;letter-spacing:.08em;text-align:center;padding:9px 12px;color:#655337}
+header{position:sticky;top:0;z-index:10;background:rgba(255,250,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid #eee2c8}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brandmark{width:42px;height:42px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;color:#fff;font-size:24px}
+.brand strong{display:block;font:700 17px Arial,sans-serif;letter-spacing:.1em}
+.brand small{display:block;color:var(--muted);font:12px Arial,sans-serif}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font:600 13px Arial,sans-serif;color:#62543e}
+nav a:hover{color:#a57419}
+.hero{padding:76px 0 60px;background:radial-gradient(circle at 82% 25%,#fff1bd 0 13%,transparent 13.5%),linear-gradient(135deg,#fff9e9,#f8e6ad 70%,#f4d77d);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}
+.eyebrow{font:700 12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#92702c}
+.hero h1{font-size:clamp(48px,8vw,82px);line-height:.98;letter-spacing:-.045em;margin:17px 0 20px;color:#3e3326}
+.hero p{font-size:19px;max-width:590px;color:#5f5140}
+.tagline{font-size:22px!important;font-style:italic;color:#7d5d20!important}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 20px;border-radius:30px;text-decoration:none;font:700 13px Arial,sans-serif;letter-spacing:.03em}
+.primary{background:#5a684e;color:#fff}
+.secondary{border:1px solid #8e713d;color:#594729}
+.art{width:100%;max-width:430px;justify-self:center}
+section{padding:76px 0}
+.section-label{font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:#a47b2d}
+.section-title{font-size:clamp(32px,5vw,47px);line-height:1.12;margin:10px 0 16px;color:#3e3326}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.quote{padding:28px 30px;background:#f4edda;border-left:4px solid var(--gold);border-radius:0 18px 18px 0;font-size:23px;font-style:italic}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.step{padding:20px 14px;text-align:center;border-radius:18px;background:#f4edda}
+.step b{display:block;font:700 13px Arial,sans-serif;letter-spacing:.08em}
+.step span{display:block;font-size:26px;color:#b58b38;margin-bottom:7px}
+.soft{background:#f5efdf}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:#fffdf7;border:1px solid #eee3c9;border-radius:20px;padding:25px;box-shadow:0 8px 24px rgba(80,62,30,.045)}
+.card .num{font:700 12px Arial,sans-serif;color:#a17a30;letter-spacing:.12em}
+.card h3{font-size:24px;margin:9px 0}
+.card p{color:var(--muted);margin-bottom:0}
+.pill{display:inline-block;margin:6px 5px 0 0;padding:6px 10px;border-radius:20px;background:#f4e9c9;font:12px Arial,sans-serif;color:#66532e}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.featurebox{background:#f4e4b5;border-radius:24px;padding:28px}
+.featurebox h3{font-size:27px;margin:0 0 10px}
+.chat-sample{background:#fffdf8;padding:14px 16px;border-radius:16px;margin-top:12px;color:#5c5142;font-size:15px}
+.chat-sample strong{color:#5a684e}
+.list{padding-left:20px;color:var(--muted)}
+.list li{margin:8px 0}
+.callout{background:#5a684e;color:#fff;padding:38px;border-radius:24px}
+.callout h2{font-size:34px;line-height:1.15;margin:8px 0}
+.callout p{color:#f0eddf;max-width:720px}
+footer{background:#3e3a2e;color:#f8f0dc;padding:38px 0}
+footer p{color:#d8cfb8;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:#f5d77c}
+@media(max-width:760px){
+.nav{align-items:flex-start;padding:14px 0;flex-direction:column}
+.nav nav{gap:10px 15px}
+.hero{padding:55px 0 42px}
+.hero-grid,.intro-grid,.feature{grid-template-columns:1fr}
+.art{max-width:300px;grid-row:1}
+.hero h1{font-size:58px}
+.steps{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:1fr}
+.section{padding:55px 0}
+.quote{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">AKSI REMAJA UNGGUL DAN BERDAYA · KABUPATEN WONOGIRI</div>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#beranda">
+<span class="brandmark">✳</span>
+<span><strong>RUANG ARUNIKA</strong><small>Ruang untuk bertumbuh</small></span>
+</a>
+<nav aria-label="Navigasi utama">
+<a href="#beranda">Beranda</a>
+<a href="#tentang">Tentang</a>
+<a href="#program">Program</a>
+<a href="#edukasi">Edukasi</a>
+<a href="#tanya">Tanya ARUNIKA</a>
+<a href="#referensi">Referensi</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="beranda">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Ruang aman untuk belajar dan bertumbuh</div>
+<h1>RUANG<br>ARUNIKA</h1>
+<p class="tagline">Ruang untuk bertumbuh, bekal untuk melangkah.</p>
+<p>Setiap remaja punya kesempatan untuk mengenali potensi, memahami diri, merencanakan masa depan, dan mengambil peran dalam lingkungannya. ARUNIKA hadir sebagai ruang informasi, edukasi, dan pemberdayaan remaja Kabupaten Wonogiri.</p>
+<div class="actions">
+<a class="btn primary" href="#program">Jelajahi program</a>
+<a class="btn secondary" href="#tentang">Kenali ARUNIKA</a>
+</div>
+</div>
+<svg class="art" viewBox="0 0 420 390" role="img" aria-label="Ilustrasi matahari dan bunga">
+<circle cx="210" cy="170" r="92" fill="#f0c64e"/>
+<g stroke="#d5a83a" stroke-width="9" stroke-linecap="round">
+<path d="M210 35v-22M210 327v-22M75 170H53M367 170h-22M115 75l-16-16M321 281l-16-16M305 75l16-16M99 281l16-16"/>
+</g>
+<circle cx="210" cy="170" r="62" fill="#f8df8e"/>
+<path d="M210 222c-8 48-8 87-1 133" fill="none" stroke="#718264" stroke-width="9" stroke-linecap="round"/>
+<path d="M208 287c-55-48-89-20-62 7 22 21 46 9 62-7ZM211 315c50-46 83-17 57 9-20 19-42 7-57-9Z" fill="#91a17e"/>
+<g transform="translate(90 300)">
+<circle cx="0" cy="0" r="16" fill="#f2c94c"/>
+<g fill="#fff7e4">
+<ellipse cx="0" cy="-27" rx="12" ry="20"/>
+<ellipse cx="0" cy="27" rx="12" ry="20"/>
+<ellipse cx="-27" cy="0" rx="20" ry="12"/>
+<ellipse cx="27" cy="0" rx="20" ry="12"/>
+</g>
+<circle r="11" fill="#d8a43a"/>
+</g>
+<g transform="translate(333 302)">
+<circle r="14" fill="#e8bb4d"/>
+<g fill="#fff7e4">
+<ellipse cy="-25" rx="11" ry="18"/>
+<ellipse cy="25" rx="11" ry="18"/>
+<ellipse cx="-25" rx="18" ry="11"/>
+<ellipse cx="25" rx="18" ry="11"/>
+</g>
+</g>
+</svg>
+</div>
+</section>
+<section id="tentang">
+<div class="wrap intro-grid">
+<div>
+<div class="section-label">Tentang gerakan</div>
+<h2 class="section-title">Remaja butuh ruang untuk tumbuh, bukan sekadar diberi tahu.</h2>
+<p class="lead">Informasi yang benar perlu hadir dengan cara yang dekat, mudah dipahami, dan membuka kesempatan bagi remaja untuk bertanya, belajar, serta berpartisipasi.</p>
+</div>
+<div class="quote">“Masa depan bukan hanya untuk ditunggu. Ia perlu dikenali, dipahami, dan dipersiapkan.”</div>
+</div>
+<div class="wrap">
+<div class="steps">
+<div class="step"><span>✧</span><b>KENALI</b></div>
+<div class="step"><span>✧</span><b>PAHAMI</b></div>
+<div class="step"><span>✧</span><b>CERITAKAN</b></div>
+<div class="step"><span>✧</span><b>BERDAYA</b></div>
+</div>
+</div>
+</section>
+<section class="soft" id="program">
+<div class="wrap">
+<div class="section-label">Tiga pilar program</div>
+<h2 class="section-title">Belajar, bertanya, lalu mengambil peran.</h2>
+<p class="lead">ARUNIKA menghubungkan edukasi langsung, akses informasi digital, dan publikasi yang dekat dengan keseharian remaja.</p>
+<div class="cards">
+<article class="card">
+<div class="num">01 · EDUKASI LANGSUNG</div>
+<h3>ARUNIKA BERGERAK</h3>
+<p>Hadir melalui kegiatan Goes to School dan Goes to Community untuk berbagi pengetahuan GenRe, berdiskusi, dan menguatkan keterampilan hidup.</p>
+<span class="pill">Goes to School</span><span class="pill">Goes to Community</span>
+</article>
+<article class="card">
+<div class="num">02 · INFORMASI DIGITAL</div>
+<h3>ARUNIKA RUANG</h3>
+<p>Ruang akses informasi dan tanya jawab dasar melalui Tanya ARUNIKA, dengan jawaban yang diarahkan pada sumber tepercaya.</p>
+<span class="pill">Tanya ARUNIKA</span>
+</article>
+<article class="card">
+<div class="num">03 · PUBLIKASI DIGITAL</div>
+<h3>ARUNIKA BERBAGI</h3>
+<p>Konten edukatif melalui Instagram, artikel blog, kuis, kampanye, dan ARUNIKA Talks bersama narasumber yang relevan.</p>
+<span class="pill">Instagram</span><span class="pill">Blog</span><span class="pill">ARUNIKA Talks</span>
+</article>
+</div>
+</div>
+</section>
+<section id="edukasi">
+<div class="wrap feature">
+<div>
+<div class="section-label">Ruang edukasi</div>
+<h2 class="section-title">Pengetahuan yang dekat dengan kehidupan remaja.</h2>
+<p class="lead">Materi GenRe dikemas agar mudah dipahami dan dapat menjadi bekal dalam mengambil keputusan yang bertanggung jawab.</p>
+<ul class="list">
+<li>Perencanaan masa depan, pendidikan, dan karier.</li>
+<li>Keterampilan hidup, komunikasi, dan pengambilan keputusan.</li>
+<li>Pencegahan perkawinan anak, Triad KRR, NAPZA, dan perundungan.</li>
+<li>Partisipasi remaja dalam lingkungan yang positif.</li>
+</ul>
+</div>
+<div class="featurebox">
+<div class="section-label">Cara belajar</div>
+<h3>Belajar bersama, bukan menggurui.</h3>
+<p>Setiap kegiatan dapat memuat pemantik, materi singkat, diskusi, kuis edukatif, dan refleksi. Remaja tidak diwajibkan membagikan pengalaman pribadi.</p>
+</div>
+</div>
+</section>
+<section class="soft" id="tanya">
+<div class="wrap feature">
+<div class="featurebox">
+<div class="section-label">Pratinjau fitur</div>
+<h3>Halo, ada yang ingin kamu pahami?</h3>
+<div class="chat-sample"><strong>Tanya ARUNIKA</strong><br>Tempat bertanya tentang informasi dasar seputar remaja dan GenRe.</div>
+<div class="chat-sample">Contoh: “Apa itu keterampilan hidup?”</div>
+<div class="chat-sample">Contoh: “Bagaimana merencanakan masa depan?”</div>
+</div>
+<div>
+<div class="section-label">Tanya ARUNIKA</div>
+<h2 class="section-title">Pertanyaanmu layak mendapat informasi yang tepat.</h2>
+<p class="lead">Fitur chatbot AI masih dalam tahap pengembangan. Saat tersedia, Tanya ARUNIKA akan membantu menjelaskan informasi dasar dan mengarahkan pengguna ke sumber tepercaya.</p>
+<p><strong>Catatan:</strong> Tanya ARUNIKA bukan konselor, tenaga kesehatan, psikolog, atau pengganti bantuan profesional. Jangan masukkan data pribadi atau informasi sensitif.</p>
+<span class="pill">Belum tersedia — dalam pengembangan</span>
+</div>
+</div>
+</section>
+<section id="referensi">
+<div class="wrap">
+<div class="section-label">Pusat referensi</div>
+<h2 class="section-title">Biasakan memeriksa sumber.</h2>
+<p class="lead">Informasi edukasi ARUNIKA perlu merujuk pada sumber resmi dan tepercaya. Daftar referensi akan dilengkapi setelah setiap dokumen diverifikasi.</p>
+<div class="cards">
+<article class="card"><h3>Sumber resmi</h3><p>Utamakan publikasi pemerintah, lembaga resmi, dan dokumen kebijakan yang relevan.</p></article>
+<article class="card"><h3>Materi edukasi</h3><p>Materi akan disusun dengan bahasa yang jelas, sesuai usia, dan mencantumkan rujukan.</p></article>
+<article class="card"><h3>Periksa kembali</h3><p>Jangan langsung membagikan informasi yang belum jelas asal-usul dan kebenarannya.</p></article>
+</div>
+</div>
+</section>
+<section class="soft" id="bantuan">
+<div class="wrap">
+<div class="callout">
+<div class="section-label" style="color:#f5d77c">Ruang partisipasi</div>
+<h2>Remaja bukan hanya penerima informasi. Remaja juga bagian dari perubahan.</h2>
+<p>ARUNIKA membuka ruang untuk belajar, menyampaikan aspirasi, dan berkolaborasi bersama sekolah, komunitas, PIK-R, serta pihak terkait. Untuk persoalan yang membutuhkan penanganan khusus, hubungi orang dewasa tepercaya atau layanan profesional yang sesuai.</p>
+<a class="btn" style="background:#f5d77c;color:#443821" href="#program">Lihat program ARUNIKA</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div><strong style="letter-spacing:.12em">RUANG ARUNIKA</strong><p>Aksi Remaja Unggul dan Berdaya<br>Kabupaten Wonogiri</p></div>
+<div><p>Ruang untuk bertumbuh,<br>bekal untuk melangkah.</p><a href="#beranda">Kembali ke atas ↑</a></div>
+</div>
+</footer>
+</body>
+</html>
